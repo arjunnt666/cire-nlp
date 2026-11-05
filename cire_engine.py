@@ -49,7 +49,6 @@ INTENT_PRIORITY = [
 
 
 # Domain schema
-#  ─────────────────────────────────────────────────────────────────────────────
 #  Replace the entries below with your own domain data.
 #  Each domain key maps to a dict with:
 #    keywords    : list[str]  — primary surface forms
