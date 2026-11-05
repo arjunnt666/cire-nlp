@@ -24,9 +24,7 @@ logging.basicConfig(stream=sys.stderr, level=logging.WARNING)
 logger = logging.getLogger("cire")
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  CIRE CONFIGURATION
-# ══════════════════════════════════════════════════════════════════════════════
+# Configuration
 
 CIRE_VERSION = "1.0.0"
 CIRE_BUILD   = "stable"
@@ -50,8 +48,7 @@ INTENT_PRIORITY = [
 ]
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  DOMAIN SCHEMA
+# Domain schema
 #  ─────────────────────────────────────────────────────────────────────────────
 #  Replace the entries below with your own domain data.
 #  Each domain key maps to a dict with:
@@ -66,7 +63,6 @@ INTENT_PRIORITY = [
 #    variants    : str        — sub-topic taxonomy
 #    ranking     : str        — ordered comparison content  (optional)
 #    emoji       : str        — display emoji               (optional)
-# ══════════════════════════════════════════════════════════════════════════════
 
 DOMAIN_SCHEMA: dict[str, dict] = {
 
@@ -101,9 +97,7 @@ DOMAIN_SCHEMA: dict[str, dict] = {
 }
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  STATIC CONTENT — replace with your own strings
-# ══════════════════════════════════════════════════════════════════════════════
+# Static content: replace with your own strings
 
 WELCOME_TEXT = (
     "Welcome. I can help you with: {topics}. "
@@ -152,9 +146,7 @@ RANDOM_FACTS = [
 ]
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  LAYER 0 — LEXICAL SURFACE NORMALIZATION (LSN)
-# ══════════════════════════════════════════════════════════════════════════════
+# Layer 0: lexical surface normalization (LSN)
 
 # Homoglyph substitution table — maps visually similar chars to canonical form
 _HOMOGLYPH_TABLE: dict[str, str] = {
@@ -212,9 +204,7 @@ def _bounded(haystack: str, needle: str) -> bool:
     return re.search(r"\b" + re.escape(needle) + r"\b", haystack) is not None
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  LAYER 0 — META INTENT RESOLVER (MIR)
-# ══════════════════════════════════════════════════════════════════════════════
+# Layer 0: meta intent resolver (MIR)
 
 # Multi-surface trigger sets for each meta intent
 _MIR_TRIGGERS: dict[str, list[str]] = {
@@ -271,9 +261,7 @@ def detect_meta_intent(text: str) -> Optional[str]:
     return None
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  LAYER 1 — DOMAIN TOPIC SCORER (DTS)
-# ══════════════════════════════════════════════════════════════════════════════
+# Layer 1: domain topic scorer (DTS)
 
 # Weight constants for DTS scoring
 _WEIGHT_EXACT_KEYWORD  = 10
@@ -361,9 +349,7 @@ def detect_topic(text: str, last_topic: Optional[str] = None) -> Optional[str]:
     return top_domains[0]
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  LAYER 2 — INTENT STRATIFICATION LAYER (ISL)
-# ══════════════════════════════════════════════════════════════════════════════
+# Layer 2: intent stratification layer (ISL)
 
 # Intent trigger map — evaluated in INTENT_PRIORITY order
 _INTENT_TRIGGERS: dict[str, list[str]] = {
@@ -394,9 +380,7 @@ def detect_intent(text: str) -> str:
     return "info"
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  LAYER 3 — CONTEXTUAL FALLBACK SYNTHESIZER (CFS)
-# ══════════════════════════════════════════════════════════════════════════════
+# Layer 3: contextual fallback synthesizer (CFS)
 
 def build_fallback(last_topic: Optional[str] = None) -> str:
     """
@@ -413,9 +397,7 @@ def build_fallback(last_topic: Optional[str] = None) -> str:
     return FALLBACK_TEXT
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  CONTEXTUAL BUTTON COHERENCE SYSTEM (CBCS)
-# ══════════════════════════════════════════════════════════════════════════════
+# Contextual button coherence system (CBCS)
 
 def verify_button(label: str) -> bool:
     """
@@ -437,9 +419,7 @@ def filter_buttons(candidates: list[str]) -> list[str]:
     return [label for label in candidates if verify_button(label)]
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  RESPONSE BUILDER
-# ══════════════════════════════════════════════════════════════════════════════
+# Response builder
 
 def _get_follow_up(intent: str) -> str:
     """Return a contextual follow-up prompt based on current intent."""
@@ -523,9 +503,7 @@ def build_response(
     return build_fallback(last_topic), False, last_topic
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  SESSION MANAGER
-# ══════════════════════════════════════════════════════════════════════════════
+# Session manager
 
 class CIRESession:
     """
@@ -580,9 +558,7 @@ class CIRESession:
         self._domain_freq.clear()
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  CIRE DIAGNOSTICS
-# ══════════════════════════════════════════════════════════════════════════════
+# Diagnostics
 
 class CIREDiagnostics:
     """
@@ -678,9 +654,7 @@ class CIREDiagnostics:
         }
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  CIRE REGISTRY — Dynamic domain registration at runtime
-# ══════════════════════════════════════════════════════════════════════════════
+# CIRE REGISTRY: Dynamic domain registration at runtime
 
 class CIRERegistry:
     """
@@ -719,9 +693,7 @@ class CIRERegistry:
         return DOMAIN_SCHEMA.get(domain_key)
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  PUBLIC API
-# ══════════════════════════════════════════════════════════════════════════════
+# Public api
 
 def get_welcome() -> str:
     """Return the welcome message with current topic list."""
@@ -768,9 +740,7 @@ def resolve(
     }
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  ENTRY POINT
-# ══════════════════════════════════════════════════════════════════════════════
+# Entry point
 
 def run_smoke() -> None:
     print(f"CIRE v{CIRE_VERSION} ({CIRE_BUILD}) — smoke test")
@@ -780,7 +750,7 @@ def run_smoke() -> None:
     warnings = diag.validate_schema()
     if warnings:
         for w in warnings:
-            print(f"  ⚠ {w}")
+            print(f"  warning: {w}")
     else:
         print("  Schema validation passed")
 
