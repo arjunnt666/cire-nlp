@@ -11,7 +11,7 @@ resolution order:
 - intent class
 - fallback
 
-word boundaries matter. `topic` is not `top`. ranking does not fire because a keyword contains three letters in a row.
+word boundaries matter. `topic` is not `top`. ranking does not fire because a keyword contains three letters in a row. a follow-up with no new noun keeps the last topic.
 
 I already check these:
 - resolve("rules for topic b") returns domain_b / rules
